@@ -1,0 +1,89 @@
+<div th:fragment="indexContent">
+<!--    <div th:replace="index :: indexContent"></div>-->
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="fw-light">Election Dashboard</h2>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="card border-0 shadow-sm bg-primary text-white p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>Center Information</h4>
+                        <h6 th:text="${'Total Center: ' + totalCenters}">0</h6>
+                        <h6 th:text="${'Total Booth: ' + totalBooths}">0</h6>
+                        <h6 th:text="${'Submenu: ' + submenu}">0</h6>
+                        <h6 th:text="${'Content: ' + content}">0</h6>
+                    </div>
+                    <i class="fas fa-user-check fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card border-0 shadow-sm bg-success text-white p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6>Voter</h6>
+                        <h3>3,10,608</h3>
+                    </div>
+                    <i class="fas fa-vote-yea fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card border-0 shadow-sm bg-info text-white p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6>Candidates</h6>
+                        <h3>4</h3>
+                    </div>
+                    <i class="fas fa-user-tie fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-4">
+                <h5>Recent Voting Activity</h5>
+                <table class="table table-hover mt-3">
+                    <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Voter ID</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>10:45 AM</td>
+                        <td>VTR-992</td>
+                        <td><span class="text-success">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>10:42 AM</td>
+                        <td>VTR-810</td>
+                        <td><span class="text-success">Verified</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!--<div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 bg-light">
+                <h5>System Alerts</h5>
+                <p class="small text-muted">
+                    All servers are running smoothly. Database connection is stable.
+                </p>
+            </div>-->
+        </div>
+    </div>
+
+</div>

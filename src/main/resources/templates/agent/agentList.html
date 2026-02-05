@@ -1,0 +1,93 @@
+<div th:fragment="agentContent">
+
+    <div class="container mt-4">
+
+        <!-- Vote Center Filter -->
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Vote Center</label>
+                <select id="voteCenterFilter" class="form-select">
+                    <option value="ALL">All Vote Centers</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Agents Table -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Agent Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                    </tr>
+                    </thead>
+                    <tbody id="agentTableBody">
+                    <tr th:each="agent : ${agents}"
+                        th:attr="data-vote-center-id=${agent.voteCenter != null ? agent.voteCenter.id : 'NONE'},
+                                 data-vote-center-name=${agent.voteCenter != null ? agent.voteCenter.centerName : 'N/A'}">
+
+                        <td th:text="${agent.agentName}"></td>
+                        <td th:text="${agent.phone}"></td>
+                        <td th:text="${agent.email}"></td>
+                    </tr>
+
+                    <tr id="noDataRow" style="display:none;">
+                        <td colspan="3" class="text-center text-muted">
+                            No agents found.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Client-side Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const filter = document.getElementById('voteCenterFilter');
+            const rows = document.querySelectorAll('#agentTableBody tr[data-vote-center-id]');
+            const uniqueCenters = new Map();
+
+            // Build DISTINCT vote center list
+            rows.forEach(row => {
+                const id = row.dataset.voteCenterId;
+                const name = row.dataset.voteCenterName;
+
+                if (id !== 'NONE' && !uniqueCenters.has(id)) {
+                    uniqueCenters.set(id, name);
+                }
+            });
+
+            // Populate dropdown
+            uniqueCenters.forEach((name, id) => {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = name;
+                filter.appendChild(option);
+            });
+
+            // Filter logic
+            filter.addEventListener('change', function () {
+                let visibleCount = 0;
+
+                rows.forEach(row => {
+                    if (this.value === 'ALL' || row.dataset.voteCenterId === this.value) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                document.getElementById('noDataRow').style.display =
+                    visibleCount === 0 ? '' : 'none';
+            });
+        });
+    </script>
+
+</div>
